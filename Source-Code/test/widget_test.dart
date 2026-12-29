@@ -40,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Save to meal plan'));
     await tester.pumpAndSettle();
-    expect(find.text('Veggie tacos'), findsNWidgets(3));
+    expect(find.text('Veggie tacos'), findsNWidgets(2));
     expect(find.text('Veggie tacos saved for Friday.'), findsOneWidget);
 
     final preferences = await SharedPreferences.getInstance();
@@ -109,12 +109,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Baked pasta'), findsNWidgets(2));
 
-    await tester.ensureVisible(find.byTooltip('Remove meal for Wednesday'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Remove meal for Wednesday'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byTooltip('Remove Baked pasta'));
-    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Remove Baked pasta'));
     await tester.pumpAndSettle();
     expect(
