@@ -132,8 +132,8 @@ class _DinnerScreenState extends State<DinnerScreen> {
   }
 
   Future<String?> _showDishDialog({String? originalDish}) async {
-    final controller = TextEditingController(text: originalDish ?? '');
     final formKey = GlobalKey<FormState>();
+    String? dishName;
     final result = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -141,7 +141,7 @@ class _DinnerScreenState extends State<DinnerScreen> {
         content: Form(
           key: formKey,
           child: TextFormField(
-            controller: controller,
+            initialValue: originalDish ?? '',
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
             decoration: const InputDecoration(
@@ -160,9 +160,11 @@ class _DinnerScreenState extends State<DinnerScreen> {
               if (duplicate) return 'That dish is already in your favourites.';
               return null;
             },
+            onSaved: (value) => dishName = value?.trim(),
             onFieldSubmitted: (_) {
               if (formKey.currentState!.validate()) {
-                Navigator.pop(dialogContext, controller.text.trim());
+                formKey.currentState!.save();
+                Navigator.pop(dialogContext, dishName);
               }
             },
           ),
@@ -175,7 +177,8 @@ class _DinnerScreenState extends State<DinnerScreen> {
           FilledButton(
             onPressed: () {
               if (formKey.currentState!.validate()) {
-                Navigator.pop(dialogContext, controller.text.trim());
+                formKey.currentState!.save();
+                Navigator.pop(dialogContext, dishName);
               }
             },
             child: Text(originalDish == null ? 'Add dish' : 'Save changes'),
@@ -183,7 +186,6 @@ class _DinnerScreenState extends State<DinnerScreen> {
         ],
       ),
     );
-    controller.dispose();
     return result;
   }
 
