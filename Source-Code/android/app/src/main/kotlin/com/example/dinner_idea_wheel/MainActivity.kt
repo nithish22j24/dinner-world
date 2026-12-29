@@ -1,4 +1,4 @@
-package com.example.rainwater_calculator
+package com.example.dinner_idea_wheel
 
 import io.flutter.embedding.android.FlutterActivity
 
