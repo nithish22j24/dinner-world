@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ed42625] - 2026-12-29 15:35:09 IST
+
+- **Progression**: `dfdee1a` --> `24cf360` --> `ed42625`
+- **Old Commit Hash**: `dfdee1a` (changelog commit: `24cf360`)
+- **New Commit Hash**: `ed42625`
+- **Timestamp (IST)**: `2026-12-29 15:35:09 IST`
+- **Commit Message**: `fix(ci): quote cache settings in workflow`
+
+### Progression Summary
+Quoted the Flutter cache key and path values to correct the invalid workflow YAML.
+Kept the analysis, test, web build, release APK build, and artifact upload steps.
+This fixes the workflow parsing error that prevented any job from starting.
+
+### Keylogger Report
+No `.log` file was present in `setup/keylogger/Windows/logs/`.
+No keylogger data was available to compare against this commit.
+This commit only changes GitHub Actions workflow configuration.
+
+---
+
 ## [dfdee1a] - 2026-12-29 14:43:01 IST
 
 - **Progression**: `e30188f` --> `0d58425` --> `dfdee1a`
