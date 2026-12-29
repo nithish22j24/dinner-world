@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [63c3330] - 2026-12-29 15:43:48 IST
+
+- **Progression**: `5b96bf9` --> `05716e3` --> `63c3330`
+- **Old Commit Hash**: `5b96bf9` (changelog commit: `05716e3`)
+- **New Commit Hash**: `63c3330`
+- **Timestamp (IST)**: `2026-12-29 15:43:48 IST`
+- **Commit Message**: `fix(ui): keep dish form state through dialog dismissal`
+
+### Progression Summary
+Removed the external text controller from the dish dialog.
+The validated form now saves its value before dismissal.
+This avoids disposing dialog input state during the closing animation.
+
+### Keylogger Report
+No `.log` file was present in `setup/keylogger/Windows/logs/`.
+No keylogger data was available to compare against this commit.
+This commit only changes the dish editing dialog.
+
+---
+
 ## [5b96bf9] - 2026-12-29 15:40:38 IST
 
 - **Progression**: `77a51a6` --> `94500f2` --> `5b96bf9`
