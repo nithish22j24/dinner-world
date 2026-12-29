@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,7 +23,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Add a dish'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byLabelText('Dish name'), 'Veggie tacos');
+    await tester.enterText(find.byType(TextFormField), 'Veggie tacos');
     await tester.tap(find.text('Add dish'));
     await tester.pumpAndSettle();
 
@@ -62,11 +63,11 @@ void main() {
 
     await tester.tap(find.byTooltip('Add a dish'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byLabelText('Dish name'), '  ');
+    await tester.enterText(find.byType(TextFormField), '  ');
     await tester.tap(find.text('Add dish'));
     await tester.pumpAndSettle();
     expect(find.text('Enter a dish name.'), findsOneWidget);
-    await tester.enterText(find.byLabelText('Dish name'), 'pasta');
+    await tester.enterText(find.byType(TextFormField), 'pasta');
     await tester.tap(find.text('Add dish'));
     await tester.pumpAndSettle();
     expect(
@@ -103,7 +104,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Edit Pasta'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byLabelText('Dish name'), 'Baked pasta');
+    await tester.enterText(find.byType(TextFormField), 'Baked pasta');
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
     expect(find.text('Baked pasta'), findsNWidgets(2));
