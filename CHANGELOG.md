@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5b96bf9] - 2026-12-29 15:40:38 IST
+
+- **Progression**: `77a51a6` --> `94500f2` --> `5b96bf9`
+- **Old Commit Hash**: `77a51a6` (changelog commit: `94500f2`)
+- **New Commit Hash**: `5b96bf9`
+- **Timestamp (IST)**: `2026-12-29 15:40:38 IST`
+- **Commit Message**: `fix(test): use project Material exports`
+
+### Progression Summary
+Replaced the deprecated Flutter Material test import with the project's `material_ui` package.
+Kept Material widget types available for test finder references.
+Addressed the deprecation error that halted analysis before tests and APK builds.
+
+### Keylogger Report
+No `.log` file was present in `setup/keylogger/Windows/logs/`.
+No keylogger data was available to compare against this commit.
+This commit only changes the widget test import.
+
+---
+
 ## [77a51a6] - 2026-12-29 15:38:08 IST
 
 - **Progression**: `ed42625` --> `f52cbad` --> `77a51a6`
